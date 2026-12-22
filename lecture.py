@@ -4,6 +4,8 @@ import hashlib
 import io
 import json
 import re
+import subprocess
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -35,6 +37,15 @@ def get(url, rules=None):
     check(url.startswith(ROOT + '/'), 'Source inattendue')
     if rules is not None:
         check(rules.can_fetch(AGENT, url), 'Accès restreint')
+        if sys.platform == 'linux':
+            # Négociation HTTP/2 avec le serveur public, sans suivre les redirections.
+            raw = subprocess.check_output([
+                'curl', '--silent', '--show-error', '--fail', '--proto', '=https',
+                '--max-time', '30', '--max-filesize', '3000000', '--user-agent', AGENT,
+                '--retry', '2', '--retry-delay', '5', '--output', '-', '--write-out',
+                '%{http_code}', url])
+            check(raw[-3:] == b'200' and 3 < len(raw) <= 3000003, 'Réponse non exploitable')
+            return raw[:-3]
     request = urllib.request.Request(url, headers={'User-Agent': AGENT})
     with urllib.request.build_opener(NoRedirect).open(request, timeout=30) as r:
         data = r.read(3000001)
