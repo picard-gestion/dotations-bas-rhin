@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -42,7 +43,7 @@ def get(url, rules=None):
             raw = subprocess.check_output([
                 'curl', '--silent', '--show-error', '--fail', '--proto', '=https',
                 '--max-time', '30', '--max-filesize', '3000000', '--user-agent', AGENT,
-                '--retry', '2', '--retry-delay', '5', '--output', '-', '--write-out',
+                '--output', '-', '--write-out',
                 '%{http_code}', url])
             check(raw[-3:] == b'200' and 3 < len(raw) <= 3000003, 'Réponse non exploitable')
             return raw[:-3]
@@ -108,11 +109,13 @@ def main():
             raise
         rules.parse([])
     check(not rules.crawl_delay(AGENT) and not rules.request_rate(AGENT), 'Rythme à vérifier')
+    time.sleep(15)
     parser = Links()
     parser.feed(get(PAGE, rules).decode())
     year, files = parser.latest()
     docs = []
     for fund, url in files:
+        time.sleep(45)
         result = analyze(get(url, rules), fund, year)
         print(fund, year, result['n'], 'lignes dont', len(result['lignes']), 'avec mention d’orgue')
         docs.append(dict(fonds=fund, url=url, **result))
