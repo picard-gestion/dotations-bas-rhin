@@ -13,7 +13,7 @@ jobs:
   verifier:
     if: github.repository == 'picard-gestion/dotations-bas-rhin' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
         with:

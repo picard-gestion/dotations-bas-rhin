@@ -1,6 +1,7 @@
 """Programmation DETR/DSIL du Bas-Rhin. Lecture des publications de la préfecture."""
 import datetime as dt
 import hashlib
+import http.client
 import io
 import json
 import re
@@ -35,6 +36,17 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def get(url, rules=None):
+    for attempt in range(2):
+        try:
+            return fetch(url, rules)
+        except (http.client.RemoteDisconnected, TimeoutError, subprocess.CalledProcessError) as err:
+            if attempt or isinstance(err, subprocess.CalledProcessError) and err.returncode not in (28, 52, 92):
+                raise
+            print('Connexion interrompue, nouvelle tentative dans une minute.', flush=True)
+            time.sleep(60)
+
+
+def fetch(url, rules):
     check(url.startswith(ROOT + '/'), 'Source inattendue')
     if rules is not None:
         check(rules.can_fetch(AGENT, url), 'Accès restreint')
@@ -109,7 +121,7 @@ def main():
             raise
         rules.parse([])
     check(not rules.crawl_delay(AGENT) and not rules.request_rate(AGENT), 'Rythme à vérifier')
-    time.sleep(15)
+    time.sleep(40)
     parser = Links()
     parser.feed(get(PAGE, rules).decode())
     year, files = parser.latest()
