@@ -1,0 +1,21 @@
+{
+  "source": "https://www.bas-rhin.gouv.fr/Actions-de-l-Etat/Collectivites-locales-Intercommunalite/Subventions-pour-l-investissement-public/DETR-et-DSIL/DETR-DSIL2",
+  "an": 2026,
+  "controle": "2026-12-22T03:50:48+00:00",
+  "documents": [
+    {
+      "fonds": "DETR",
+      "url": "https://www.bas-rhin.gouv.fr/contenu/telechargement/62050/442071/file/Programmation+DETR+2026+%28modifable%29.ods",
+      "sha256": "2f56d9699be82fe9cc14cf85234cbd4d99925622d5306ecdbd366866cd0e309e",
+      "n": 109,
+      "lignes": []
+    },
+    {
+      "fonds": "DSIL",
+      "url": "https://www.bas-rhin.gouv.fr/contenu/telechargement/62052/442081/file/Programmation+DSIL+2026+%28modifable%29.ods",
+      "sha256": "49c75bf66899a894127bd18174b13e2f728b6556e3ef0fb8e8c02d5984a636aa",
+      "n": 21,
+      "lignes": []
+    }
+  ]
+}
